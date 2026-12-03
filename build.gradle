@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.areanotes'
+version = '1.0.0'
+
+repositories {
+    mavenLocal()
+    maven {
+        url = 'https://repo.runelite.net'
+        content {
+            includeGroup 'net.runelite'
+            includeGroup 'net.runelite.arn'
+            includeGroup 'net.runelite.rs'
+        }
+    }
+    mavenCentral()
+}
+
+def runeLiteVersion = 'latest.release'
+
+dependencies {
+    compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+}
+
+sourceCompatibility = JavaVersion.VERSION_11
+targetCompatibility = JavaVersion.VERSION_11
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnit()
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Launches RuneLite in developer mode with the Area Notes plugin loaded'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.areanotes.AreaNotesPluginTest'
+    // RuneLite refuses to start without assertions enabled
+    jvmArgs = ['-ea']
+    // Developer mode enables the developer sidebar, including "Add Jagex Account" for logging in
+    args = ['--developer-mode', '--debug']
+}

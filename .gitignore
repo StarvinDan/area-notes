@@ -1,0 +1,17 @@
+# Build output
+build/
+out/
+*.class
+*.jar.tmp
+
+# Gradle caches (the wrapper jar in gradle/wrapper/ IS committed)
+.gradle/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store

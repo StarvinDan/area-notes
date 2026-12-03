@@ -33,6 +33,8 @@ import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.overlay.OverlayManager;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @PluginDescriptor(
     name = "Area Notes",
@@ -40,6 +42,7 @@ import net.runelite.client.ui.overlay.OverlayManager;
     tags = {"notes", "reminder", "checklist", "area", "boss"}
 )
 public class AreaNotesPlugin extends Plugin {
+    private static final Logger log = LoggerFactory.getLogger(AreaNotesPlugin.class);
     private static final Type AREA_LIST_TYPE = new TypeToken<List<Area>>() {}.getType();
 
     // Use RuneLite's shared Gson instead of creating our own (the Plugin Hub rejects fresh instances).
@@ -294,7 +297,7 @@ public class AreaNotesPlugin extends Plugin {
             }
         } catch (JsonParseException e) {
             // Leave the list empty rather than crash the plugin on bad saved data.
-            System.err.println("Area Notes: could not read saved areas: " + e.getMessage());
+            log.error("Could not read saved areas", e);
         }
     }
 

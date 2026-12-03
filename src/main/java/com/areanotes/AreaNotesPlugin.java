@@ -40,8 +40,11 @@ import net.runelite.client.ui.overlay.OverlayManager;
     tags = {"notes", "reminder", "checklist", "area", "boss"}
 )
 public class AreaNotesPlugin extends Plugin {
-    private static final Gson GSON = new Gson();
     private static final Type AREA_LIST_TYPE = new TypeToken<List<Area>>() {}.getType();
+
+    // Use RuneLite's shared Gson instead of creating our own (the Plugin Hub rejects fresh instances).
+    @Inject
+    private Gson gson;
 
     @Inject
     private Client client;
@@ -285,7 +288,7 @@ public class AreaNotesPlugin extends Plugin {
             return;
         }
         try {
-            List<Area> loaded = GSON.fromJson(json, AREA_LIST_TYPE);
+            List<Area> loaded = gson.fromJson(json, AREA_LIST_TYPE);
             if (loaded != null) {
                 areas.addAll(loaded);
             }
@@ -297,7 +300,7 @@ public class AreaNotesPlugin extends Plugin {
 
     private void saveAreas() {
         configManager.setConfiguration(AreaNotesConfig.GROUP, AreaNotesConfig.AREAS_KEY,
-            GSON.toJson(new ArrayList<>(areas), AREA_LIST_TYPE));
+            gson.toJson(new ArrayList<>(areas), AREA_LIST_TYPE));
     }
 
     private static BufferedImage createIcon() {
